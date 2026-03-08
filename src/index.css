@@ -1,0 +1,152 @@
+body {
+  font-family: 'Arial', sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.section {
+  margin-bottom: 40px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Root tokens (optional, tweak to taste) */
+:root {
+  --surface: #ffffff;
+  --text: #111827;
+  /* slate-900-ish */
+  --muted: #6b7280;
+  /* slate-500-ish */
+  --ring: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  /* focus ring */
+  --radius: 16px;
+  --gap: 1rem;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.08), 0 16px 32px rgba(0, 0, 0, 0.10);
+}
+
+/* Section shell */
+.section {
+  color: var(--text);
+  background: var(--surface);
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Heading spacing (your Tailwind classes handle size already) */
+.section>h2 {
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+/* Card */
+.card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: calc(var(--radius) - 4px);
+  padding: 1rem 1.125rem;
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+/* Space between stacked cards if not using a grid wrapper */
+.card+.card {
+  margin-top: var(--gap);
+}
+
+/* Card content */
+.card h3 {
+  margin: 0 0 .5rem;
+  line-height: 1.25;
+}
+
+.card p {
+  margin: .4rem 0;
+  color: var(--muted);
+}
+
+.card p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Hover & focus */
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.card:focus-within {
+  outline: none;
+  box-shadow: var(--shadow-hover), var(--ring);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+/* Optional: responsive grid for cards if you wrap the map in a container with class="cards" */
+.cards {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+/* Light/dark preference (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0b0f17;
+    --text: #e5e7eb;
+    --muted: #9aa3b2;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.45), 0 16px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .section,
+  .card {
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.cardContainer{
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
